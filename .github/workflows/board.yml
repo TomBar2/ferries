@@ -18,3 +18,4 @@ jobs:
         run: python harbour.py timetable.csv
       - name: Print the board
         run: python board.py timetable.csv
+        needs: Get the departures
