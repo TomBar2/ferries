@@ -17,7 +17,13 @@ def key() -> str:
 
 def main(path: str) -> None:
     mine = key()
+    if mine:
+        print("has key")
+
     found = departures(mine)
+    if found:
+        print("found departures")
+        
     with open(path, "w", newline="") as file:
         csv.writer(file).writerows([("time", "pier"), *found])
     print(f"asked with a key of {len(mine)} characters, got {len(found)} departures")
